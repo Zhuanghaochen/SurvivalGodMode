@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "survivalgod",
+  "version": "${version}",
+  "name": "Survival God Mode",
+  "description": "Toggle complete damage immunity in survival mode with Enter.",
+  "authors": ["ChatGPT"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.survivalgod.SurvivalGodMode"],
+    "client": ["com.example.survivalgod.client.SurvivalGodModeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "=26.1.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
