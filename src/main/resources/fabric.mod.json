@@ -2,15 +2,22 @@
   "schemaVersion": 1,
   "id": "survivalgod",
   "version": "${version}",
-  "name": "Survival God Mode",
-  "description": "Toggle complete damage immunity in survival mode with Enter.",
-  "authors": ["ChatGPT"],
+  "name": "SurvivalGodMode",
+  "description": "Client-side damage event filter for player-caused and explosion damage. This does not prevent server-side damage.",
+  "authors": ["SurvivalGodMode contributors"],
   "license": "MIT",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": ["com.example.survivalgod.SurvivalGodMode"],
-    "client": ["com.example.survivalgod.client.SurvivalGodModeClient"]
+    "client": [
+      "com.example.survivalgod.client.SurvivalGodModeClient"
+    ]
   },
+  "mixins": [
+    {
+      "config": "survivalgod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
     "fabricloader": ">=0.19.3",
     "minecraft": "=26.1.1",

@@ -1,13 +1,11 @@
 package com.example.survivalgod.client;
 
-import com.example.survivalgod.ToggleImmunityPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public final class SurvivalGodModeClient implements ClientModInitializer {
@@ -18,18 +16,23 @@ public final class SurvivalGodModeClient implements ClientModInitializer {
             new KeyMapping("key.survivalgod.toggle", InputConstants.Type.KEYSYM,
                     InputConstants.KEY_ENTER, CATEGORY));
 
+    private static volatile boolean enabled = true;
+
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (TOGGLE_KEY.consumeClick()) {
-                if (client.player != null && ClientPlayNetworking.canSend(ToggleImmunityPayload.TYPE)) {
-                    ClientPlayNetworking.send(new ToggleImmunityPayload());
+                enabled = !enabled;
+                if (client.player != null) {
+                    String state = enabled ? "开启" : "关闭";
+                    client.player.displayClientMessage(
+                            Component.literal("[SurvivalGodMode] 客户端伤害事件过滤已" + state), true);
                 }
             }
         });
+    }
 
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            // Server clears the toggle state on disconnect.
-        });
+    public static boolean isEnabled() {
+        return enabled;
     }
 }

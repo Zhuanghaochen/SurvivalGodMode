@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.example.survivalgod.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "DamagePacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
